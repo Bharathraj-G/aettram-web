@@ -248,6 +248,25 @@
   color: #9ca3af;
 }
 
+.roi-phone-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.roi-phone-code {
+  flex: 0 0 158px;
+  width: 158px;
+  max-width: 42%;
+  padding-right: 32px;
+  background-position: right 10px center;
+}
+
+.roi-phone-row .roi-input {
+  flex: 1;
+  min-width: 0;
+}
+
 .roi-select {
   appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7280'><path d='M2 4l4 4 4-4'/></svg>");
@@ -578,6 +597,10 @@
   }
   .roi-form-grid {
     grid-template-columns: 1fr;
+  }
+  .roi-phone-code {
+    flex-basis: 136px;
+    width: 136px;
   }
   .roi-analysis-grid {
     grid-template-columns: 1fr;

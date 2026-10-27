@@ -84,6 +84,16 @@
       email.closest('.roi-field').classList.add('has-error');
       valid = false;
     }
+    const phone = document.getElementById('roi-phone');
+    const phoneCode = document.getElementById('roi-phone-code');
+    const phoneWrap = phone.closest('.roi-field');
+    const phoneDigits = phone.value.replace(/\D/g, '');
+    if (!phoneCode.value || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      phoneWrap.classList.add('has-error');
+      valid = false;
+    } else {
+      phoneWrap.classList.remove('has-error');
+    }
     return valid;
   }
 
