@@ -65,6 +65,51 @@
     if (el) el.textContent = value;
   }
 
+  /* ---------- Step 1 — Lead capture ---------- */
+  const LEAD_ENDPOINT = '/api/submissions';
+  let leadSent = false;
+
+  // Fire-and-forget: a failed save must never block the calculator.
+  function submitLead() {
+    if (leadSent) return;
+    leadSent = true;
+
+    const token = window.turnstile && typeof window.turnstile.getResponse === 'function'
+      ? window.turnstile.getResponse() : '';
+
+    const payload = {
+      name: document.getElementById('roi-name').value.trim(),
+      company: document.getElementById('roi-company').value.trim(),
+      email: document.getElementById('roi-email').value.trim(),
+      phoneCode: document.getElementById('roi-phone-code').value,
+      phone: document.getElementById('roi-phone').value.replace(/\D/g, ''),
+      industry: document.getElementById('roi-industry').value,
+      consent: document.getElementById('roi-consent').checked,
+      website: document.getElementById('roi-website').value,
+      turnstileToken: token,
+      pageUrl: window.location.href
+    };
+
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        try {
+          if (data && data.submissionId) sessionStorage.setItem('roiSubmissionId', data.submissionId);
+        } catch (e) { /* storage unavailable: ignore */ }
+      })
+      .catch(function (err) {
+        console.warn('Lead save failed:', err.message);
+      });
+  }
+
   /* ---------- Step 1 — Validation ---------- */
   function validateStep1() {
     let valid = true;
@@ -84,6 +129,14 @@
       email.closest('.roi-field').classList.add('has-error');
       valid = false;
     }
+    const consent = document.getElementById('roi-consent');
+    const consentWrap = consent.closest('.roi-field');
+    if (!consent.checked) {
+      consentWrap.classList.add('has-error');
+      valid = false;
+    } else {
+      consentWrap.classList.remove('has-error');
+    }
     const phone = document.getElementById('roi-phone');
     const phoneCode = document.getElementById('roi-phone-code');
     const phoneWrap = phone.closest('.roi-field');
@@ -99,7 +152,10 @@
 
   if (btnContinue) {
     btnContinue.addEventListener('click', function () {
-      if (validateStep1()) show('2');
+      if (validateStep1()) {
+        submitLead();
+        show('2');
+      }
     });
   }
 
