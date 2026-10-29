@@ -1,0 +1,8 @@
+.dev.vars
+.wrangler/
+node_modules/
+*service-account*.json
+.DS_Store
+
+# Personal planning notes (not part of the site)
+docs/roi-lead-capture-plan.md

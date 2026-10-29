@@ -1,0 +1,9 @@
+{
+  "name": "aettram-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler pages dev . --compatibility-date=2026-05-03",
+    "test": "node --test tests/"
+  }
+}

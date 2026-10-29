@@ -1,0 +1,8 @@
+# Copy to .dev.vars (gitignored) for `npm run dev`. Never commit real values.
+# Turnstile test secret: always passes. Pair it with the test site key already in the page.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+GOOGLE_SERVICE_ACCOUNT_EMAIL=
+# Paste the private_key value from the JSON file, keeping the \n sequences, inside double quotes.
+GOOGLE_PRIVATE_KEY=""
+GOOGLE_SHEET_ID=
+GOOGLE_SHEET_TAB_NAME=Leads
