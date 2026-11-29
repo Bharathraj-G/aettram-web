@@ -20,7 +20,7 @@
 
 /* ---------- Hero Banner ---------- */
 .roi-hero {
-  padding: calc(var(--nav-h) + 56px) 0 52px;
+  padding: calc(var(--nav-stack) + 56px) 0 52px;
   background: var(--roi-hero-grad);
   color: #cce4ef;
   position: relative;
@@ -127,8 +127,8 @@
 
   .roi-card--split .roi-card__right {
     position: sticky;
-    top: calc(var(--nav-h) + 12px);
-    max-height: calc(100vh - var(--nav-h) - 24px);
+    top: calc(var(--nav-stack) + 12px);
+    max-height: calc(100vh - var(--nav-stack) - 24px);
     overflow-y: auto;
     z-index: 2;
   }
@@ -586,7 +586,7 @@
 
 @media (max-width: 640px) {
   .roi-hero {
-    padding: calc(var(--nav-h) + 36px) 0 36px;
+    padding: calc(var(--nav-stack) + 36px) 0 36px;
   }
   .roi-card {
     padding: 24px 20px;
