@@ -134,9 +134,11 @@ def nav(depth, active=""):
         <a class="nav-link{act('services')}" href="{a}services.html">Services {CARET}</a>
         <div class="dropdown-menu wide" role="menu">{cols}</div>
       </div>
-      <a class="nav-link{act('contact')}" href="{a}contact.html">Contact</a>
     </nav>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-end">
+      <a class="btn btn--solid nav-cta" href="{a}contact.html">Contact Us</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <nav class="mobile-panel" aria-label="Mobile">
