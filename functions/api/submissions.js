@@ -16,16 +16,17 @@ function log(event, fields = {}) {
   console.log(JSON.stringify({ event, ...fields })); // never log names, emails or phones
 }
 
+// Returns { ok, codes }; codes are Cloudflare's error-codes (no personal data), useful for debugging.
 async function verifyTurnstile(token, ip, env) {
-  if (!token || typeof token !== "string" || token.length > 2048) return false;
-  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  if (!token || typeof token !== "string" || token.length > 2048) return { ok: false, codes: ["missing-token"] };
+  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET || "", response: token });
   if (ip) form.set("remoteip", ip);
   try {
     const res = await fetch(TURNSTILE_URL, { method: "POST", body: form });
     const data = await res.json();
-    return data.success === true;
+    return { ok: data.success === true, codes: Array.isArray(data["error-codes"]) ? data["error-codes"].slice(0, 5) : [] };
   } catch (e) {
-    return false;
+    return { ok: false, codes: ["siteverify-unreachable"] };
   }
 }
 
@@ -65,8 +66,9 @@ export async function onRequestPost({ request, env }) {
   }
 
   const ip = request.headers.get("CF-Connecting-IP");
-  if (!(await verifyTurnstile(body.turnstileToken, ip, env))) {
-    log("submission_rejected", { reason: "turnstile" });
+  const turnstile = await verifyTurnstile(body.turnstileToken, ip, env);
+  if (!turnstile.ok) {
+    log("submission_rejected", { reason: "turnstile", codes: turnstile.codes });
     return json({ error: "Verification failed" }, 403);
   }
 
