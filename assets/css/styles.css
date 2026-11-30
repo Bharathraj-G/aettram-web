@@ -1726,3 +1726,26 @@ body.menu-open .nav-toggle span:nth-child(3) {
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(16, 127, 121, 0.28);
 }
+
+/* Legal / policy pages */
+.legal {
+  max-width: 780px;
+}
+.legal h2 {
+  font-size: 1.35rem;
+  margin: 40px 0 12px;
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal ul {
+  padding-left: 1.25em;
+  margin: 0 0 16px;
+}
+.legal li {
+  margin-bottom: 6px;
+}
+.legal a {
+  color: var(--orange-hover);
+  text-decoration: underline;
+}

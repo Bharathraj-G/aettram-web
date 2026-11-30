@@ -564,6 +564,43 @@
   display: block;
 }
 
+/* ---------- Consent + honeypot ---------- */
+.roi-consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--roi-label);
+  cursor: pointer;
+}
+
+.roi-consent__label input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.roi-consent__label a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.roi-consent__label .required {
+  color: #ef4444;
+}
+
+.roi-field.has-error .roi-consent__label {
+  color: #ef4444;
+}
+
+.roi-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .roi-card--split {

@@ -73,7 +73,7 @@
         <div class="roi-progress"><div class="roi-progress__fill" style="width:33%"></div></div>
       </div>
       <h2 class="roi-form-title">Before we calculate, tell us about you</h2>
-      <p class="roi-form-desc">Your details help us understand who is evaluating automation. They can later be connected to your CRM or enquiry system.</p>
+      <p class="roi-form-desc">Your details help us understand who is evaluating automation and let our team follow up if you want to discuss your requirement.</p>
 
       <div class="roi-form-grid">
         <div class="roi-field">
@@ -214,6 +214,21 @@
             <option value="fmcg">FMCG / Consumer Goods</option>
             <option value="other">Other</option>
           </select>
+        </div>
+        <div class="roi-field roi-field--full roi-consent">
+          <label class="roi-consent__label" for="roi-consent">
+            <input type="checkbox" id="roi-consent">
+            <span>I agree that Aettram may store my details to respond to my enquiry and contact me about automation solutions. See our <a href="../privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="required">*</span></span>
+          </label>
+          <span class="roi-error-msg">Please tick the box to continue</span>
+        </div>
+        <div class="roi-field roi-field--full">
+          <!-- Cloudflare Turnstile. The site key is public; the matching secret lives in the Pages TURNSTILE_SECRET variable. -->
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGZ_vNhKBQbQ7Nio" data-theme="light"></div>
+        </div>
+        <div class="roi-hp" aria-hidden="true">
+          <label for="roi-website">Leave this field empty</label>
+          <input type="text" id="roi-website" name="website" tabindex="-1" autocomplete="off">
         </div>
       </div>
 
@@ -576,6 +591,7 @@
       <a href="../resources.html">Resources</a>
       <a href="../resources/roi-calculator.html">ROI Calculator</a>
       <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
       <a href="mailto:sales@aettram.ind.in">sales@aettram.ind.in</a>
       <a href="https://wa.me/919789991992" target="_blank" rel="noopener">WhatsApp</a>
     </div>
@@ -594,6 +610,7 @@
 <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" defer></script>
 <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js" defer></script>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/roi-calculator.js" defer></script>
 </body>
